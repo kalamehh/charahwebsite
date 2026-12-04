@@ -154,22 +154,44 @@ export const recipes: Recipe[] = [
     title: "Char Siu Pork Ribs",
     slug: "char-siu-pork-ribs",
     description:
-      "Baby back ribs slow-roasted in the marinade, then lacquered with honey glaze until sticky and blistered.",
-    image: PLACEHOLDER_IMAGE,
-    imageAlt: "Char siu pork ribs",
+      "Baby back ribs with our Charah sauce, roasted in a hot oven and basted twice for a sticky, glossy finish.",
+    image: "/char-siu-pork-ribs.jpg",
+    imageAlt:
+      "Sliced char siu pork ribs with a glossy, charred glaze on a plate, with a bowl of noodles and a jar of Charah chili oil in the background",
+    imagePosition: "center 88%",
     product: ["original"],
     protein: "pork",
     meal: "main",
     difficulty: "medium",
-    prepMinutes: 15,
-    cookMinutes: 120,
+    prepMinutes: 10,
+    cookMinutes: 60,
     servings: 4,
-    tags: ["cantonese", "oven", "low-and-slow", "party"],
+    tags: ["cantonese", "oven", "party"],
     intro:
-      "Low-and-slow ribs marinated in char siu, finished with a honey glaze under the broiler.",
-    ingredients: [],
-    steps: [],
-    draft: true,
+      "Baby back ribs rubbed with Charah Char Siu BBQ Sauce then roasted in a hot oven. Two bastes along the way guarantee a sticky, glossy finish.",
+    ingredients: [
+      {
+        items: [
+          "3 lb baby back ribs",
+          "1/3 cup Charah Char Siu BBQ Sauce (+ 2 tbsp reserved for basting)",
+        ],
+      },
+    ],
+    steps: [
+      {
+        items: [
+          "Rub the ribs with 1/3 cup of Char Siu BBQ Sauce. Marinate for at least 2 hours, or overnight in the fridge.",
+          "Preheat the oven to 400°F, then roast the ribs for 30 minutes.",
+          "Remove the ribs from the oven and baste with some of the reserved sauce. Return to the oven and roast for another 15 minutes.",
+          "Flip the ribs and baste with the rest of the reserved sauce. Roast for another 15 minutes.",
+          "Rest the ribs for 5 minutes. Slice and serve!",
+        ],
+      },
+    ],
+    tips: [
+      "For basting, mix some of the liquid left over from marinating into the 2 tbsp of reserved sauce for maximum flavor.",
+      "For the best charred result, put the ribs on a rack resting on a baking sheet. Pour 1 cup of water into the pan so the ribs bake in the air and the drippings don't burn.",
+    ],
   },
   {
     title: "Char Siu Chicken",
