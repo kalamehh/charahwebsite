@@ -26,9 +26,15 @@ export async function POST(req: Request) {
 
   let lines: CartLine[]
   let returnTo = "/shop"
+  // A promotion code to apply up front (the /irl event page sends one). It is
+  // the same as the shopper typing the code into Stripe's box, just pre-filled.
+  let promo: string | undefined
   try {
-    const body = (await req.json()) as { lines?: CartLine[]; returnTo?: string }
+    const body = (await req.json()) as { lines?: CartLine[]; returnTo?: string; promo?: string }
     lines = Array.isArray(body.lines) ? body.lines : []
+    if (typeof body.promo === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(body.promo)) {
+      promo = body.promo
+    }
     // Only accept a same-origin relative path so canceling returns the shopper
     // to the page they left. Reject protocol-relative ("//evil.com") and absolute URLs.
     if (typeof body.returnTo === "string" && /^\/(?!\/)/.test(body.returnTo)) {
@@ -54,6 +60,17 @@ export async function POST(req: Request) {
     // STRIPE_TAX_ENABLED=true once that's done — no deploy needed.
     const taxEnabled = process.env.STRIPE_TAX_ENABLED === "true"
 
+    // Pre-apply the code if it exists and is still valid. Stripe won't take
+    // `discounts` together with `allow_promotion_codes`, so a pre-applied
+    // session has no code box. If the code can't be found we fall back to the
+    // normal box (and log it) rather than blocking the order.
+    let promotionCodeId: string | undefined
+    if (promo) {
+      const found = await stripe.promotionCodes.list({ code: promo, active: true, limit: 1 })
+      promotionCodeId = found.data[0]?.id
+      if (!promotionCodeId) console.warn(`[checkout] Promotion code not found or inactive: ${promo}`)
+    }
+
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       // Pinned in code (not just the Dashboard's default payment method
@@ -66,7 +83,9 @@ export async function POST(req: Request) {
       // created in the Stripe Dashboard (Product catalog -> Coupons) and Stripe
       // enforces their limits (expiry, max redemptions, minimum order,
       // first-order-only). It can't enforce "once per email" for a reusable code.
-      allow_promotion_codes: true,
+      ...(promotionCodeId
+        ? { discounts: [{ promotion_code: promotionCodeId }] }
+        : { allow_promotion_codes: true }),
       line_items: items.map(({ sellable, qty }, index) => ({
         quantity: qty,
         price_data: {
