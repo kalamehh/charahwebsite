@@ -17,5 +17,6 @@ export const PREVIEW_NAV: { label: string; href: string }[] = [
   { label: "Our Story", href: "/about" },
   { label: "Store Locator", href: "/store-locator" },
   { label: "Recipes", href: "/recipes" },
+  { label: "Wholesale", href: "/wholesale" },
   { label: "Get In Touch", href: "/contact" },
 ]

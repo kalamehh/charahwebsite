@@ -16,6 +16,7 @@ export const nav: { label: string; href: string }[] = [
   { label: "Shop", href: "/shop" },
   { label: "Store Locator", href: "/store-locator" },
   { label: "Recipes", href: "/recipes" },
+  { label: "Wholesale", href: "/wholesale" },
   { label: "Get In Touch", href: "/contact" },
 ]
 
@@ -38,6 +39,7 @@ export const footerGroups: { title: string; links: { label: string; href: string
       { label: "Recipes", href: "/recipes" },
       { label: "Store Locator", href: "/store-locator" },
       { label: "Our Story", href: "/about" },
+      { label: "Wholesale", href: "/wholesale" },
       { label: "Get In Touch", href: "/contact" },
     ],
   },

@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/store-locator",
     "/shop",
     "/about",
+    "/wholesale",
     "/contact",
     "/legal/privacy",
     "/legal/terms",

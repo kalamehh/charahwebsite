@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { PageHeader } from "@/components/page-header"
 import { StockistMap } from "@/components/stockist-map"
 import { buildMetadata } from "@/lib/seo"
@@ -78,13 +79,13 @@ export default function WhereToBuyPage() {
         </div>
 
         <p className="mt-12 text-body-sm text-charah-stone">
-          Own a shop and want to carry Charah? Email{" "}
-          <a
-            href="mailto:wholesale@charah-foods.com"
+          Own a shop and want to carry Charah?{" "}
+          <Link
+            href="/wholesale"
             className="font-medium text-charah-red underline underline-offset-4"
           >
-            wholesale@charah-foods.com
-          </a>
+            Order wholesale
+          </Link>
           .
         </p>
       </div>

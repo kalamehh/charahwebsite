@@ -34,7 +34,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -54,7 +54,7 @@ export function SiteHeader() {
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger
-              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-charah-ink md:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-charah-ink lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
